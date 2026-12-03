@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doctor Dashboard | Smart Clinic</title>
+  <link rel="icon" type="image/png" th:href="@{/assets/images/logo/logo.png}">
+  <link rel="stylesheet" th:href="@{/assets/css/adminDashboard.css}">
+  <link rel="stylesheet" th:href="@{/assets/css/doctorDashboard.css}">
+  <link rel="stylesheet" th:href="@{/assets/css/style.css}">
+  <script th:src="@{/js/util.js}" defer></script>
+  <script th:src="@{/js/render.js}" defer></script>
+  <script th:src="@{/js/components/header.js}" defer></script>
+  <script th:src="@{/js/components/footer.js}" defer></script>
+  <script type="module" th:src="@{/js/doctorDashboard.js}" defer></script>
+</head>
+<body>
+  <div class="container"><div class="wrapper">
+    <div id="header"></div>
+    <main class="main-content">
+      <h1>Doctor Dashboard</h1>
+      <p>Review appointments and open patient records.</p>
+      <button id="profileSettingsButton" type="button" class="adminBtn">My Profile & Availability</button>
+      <section id="profileSettingsPanel" hidden class="profile-settings-panel" aria-label="Doctor profile and availability">
+        <h2>My Profile</h2>
+        <form id="doctorProfileForm">
+          <label for="profileName">Full name</label>
+          <input id="profileName" type="text" minlength="3" maxlength="100" required>
+          <label for="profileSpecialty">Specialty</label>
+          <input id="profileSpecialty" type="text" minlength="3" maxlength="50" required>
+          <label for="profileEmail">Email (read-only)</label>
+          <input id="profileEmail" type="email" readonly>
+          <label for="profilePhone">Phone</label>
+          <input id="profilePhone" type="tel" pattern="[0-9]{10}" maxlength="10" required>
+          <button type="submit" class="adminBtn">Save Profile</button>
+        </form>
+        <h2>Daily Available Time Slots</h2>
+        <p>Selected slots are offered every day. A slot with an existing future appointment cannot be removed.</p>
+        <form id="doctorAvailabilityForm">
+          <div id="doctorAvailabilityOptions" class="checkbox-group"></div>
+          <button type="submit" class="adminBtn">Save Availability</button>
+        </form>
+      </section>
+      <div class="filter-wrapper">
+        <input type="search" id="searchBar" class="searchBar" placeholder="Search by patient name">
+        <button id="todayButton" type="button" class="adminBtn">Today</button>
+        <input type="date" id="datePicker" class="filter-select" aria-label="Appointment date">
+      </div>
+      <table id="patientTable">
+        <thead class="table-header"><tr>
+          <th>Patient ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Prescription</th>
+        </tr></thead>
+        <tbody id="patientTableBody"></tbody>
+      </table>
+    </main>
+    <div id="footer"></div>
+  </div></div>
+  <script>renderContent();</script>
+</body>
+</html>

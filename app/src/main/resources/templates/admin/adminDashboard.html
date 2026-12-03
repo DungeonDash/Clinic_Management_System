@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard | Smart Clinic</title>
+  <link rel="icon" type="image/png" th:href="@{/assets/images/logo/logo.png}">
+  <link rel="stylesheet" th:href="@{/assets/css/adminDashboard.css}">
+  <link rel="stylesheet" th:href="@{/assets/css/style.css}">
+  <script th:src="@{/js/util.js}" defer></script>
+  <script th:src="@{/js/render.js}" defer></script>
+  <script th:src="@{/js/components/header.js}" defer></script>
+  <script th:src="@{/js/components/footer.js}" defer></script>
+  <script type="module" th:src="@{/js/adminDashboard.js}" defer></script>
+  <script type="module" th:src="@{/js/components/modals.js}" defer></script>
+</head>
+<body>
+  <div class="container"><div class="wrapper">
+    <div id="header"></div>
+    <main class="main-content">
+      <h1>Admin Dashboard</h1>
+      <p>Manage doctor profiles and availability.</p>
+      <input type="search" id="searchBar" class="searchBar" placeholder="Search doctors by name">
+      <div class="filter-wrapper">
+        <select id="filterTime" class="filter-select">
+          <option value="">All times</option><option value="AM">AM</option><option value="PM">PM</option>
+        </select>
+        <select id="filterSpecialty" class="filter-select">
+          <option value="">All specialties</option>
+          <option>Cardiologist</option><option>Dermatologist</option><option>Neurologist</option>
+          <option>Pediatrician</option><option>Orthopedic</option><option>Gynecologist</option>
+          <option>Psychiatrist</option><option>Dentist</option><option>Ophthalmologist</option>
+          <option>ENT</option><option>Urologist</option><option>Oncologist</option>
+          <option>Gastroenterologist</option><option>General Physician</option>
+        </select>
+      </div>
+      <div id="content" class="doctor-list"></div>
+    </main>
+    <div id="footer"></div>
+  </div></div>
+  <div id="modal" class="modal"><div class="modal-content">
+    <button class="close" id="closeModal" type="button" aria-label="Close">&times;</button>
+    <div id="modal-body"></div>
+  </div></div>
+  <script>renderContent();</script>
+</body>
+</html>
